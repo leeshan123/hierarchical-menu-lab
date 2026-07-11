@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메뉴 방식 비교</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css(v=2)}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Compare</p>
+          <h1>세 가지 메뉴 구현 방식 비교</h1>
+        </div>
+        <a class="button" th:href="@{/menus}">홈</a>
+      </header>
+
+      <nav class="nav">
+        <a th:href="@{/menus/parent}">parentId</a>
+        <a th:href="@{/menus/prefix}">prefix</a>
+        <a th:href="@{/menus/tree}">tree</a>
+        <a th:href="@{/menus/admin}">admin</a>
+      </nav>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>parentId 방식</h2>
+          <p class="note">DB에 부모 id를 저장한다. 실무 CRUD가 가장 직관적이다.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>parent</th>
+                <th>name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="row : ${parentRows}">
+                <td th:text="${row.id}">1</td>
+                <td th:text="${row.parentId} ?: 'ROOT'">ROOT</td>
+                <td th:text="${row.menuName}">상품</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <h2>mId prefix 방식</h2>
+          <p class="note">메뉴 코드 앞자리로 depth, parent, active를 계산한다.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>mId</th>
+                <th>parent</th>
+                <th>D</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="row : ${prefixRows}">
+                <td th:text="${row.mId}">0100000000</td>
+                <td th:text="${row.parentMId} ?: 'ROOT'">ROOT</td>
+                <td th:text="${row.depth}">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <h2>tree/subMenu 방식</h2>
+          <p class="note">DB 방식과 별개로 화면에 넘기기 좋은 최종 Java 객체 구조다.</p>
+          <th:block th:replace="~{menus/fragments/menu-tree :: tree(${parentMenus})}"></th:block>
+        </article>
+      </section>
+
+      <section class="panel" style="margin-top: 14px;">
+        <h2>실무에서 섞이는 흐름</h2>
+        <pre class="code"><code>DB flat rows
+  → parentId 또는 mId prefix로 부모 찾기
+  → Java Service에서 MenuNode.subMenu에 자식 붙이기
+  → Controller에서 model.addAttribute("menus", menus)
+  → JSP/Thymeleaf에서 depth1, depth2, depth3 또는 재귀 출력</code></pre>
+      </section>
+    </main>
+  </body>
+</html>

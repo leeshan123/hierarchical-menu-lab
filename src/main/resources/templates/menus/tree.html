@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tree/subMenu 방식</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css(v=2)}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Way 3</p>
+          <h1>tree/subMenu 방식</h1>
+        </div>
+        <a class="button" th:href="@{/menus}">홈</a>
+      </header>
+
+      <nav class="nav">
+        <a th:href="@{/menus/parent}">parentId</a>
+        <a th:href="@{/menus/prefix}">prefix</a>
+        <a th:href="@{/menus/tree}">tree</a>
+        <a th:href="@{/menus/compare}">compare</a>
+      </nav>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>고정 3뎁스 출력</h2>
+            <span class="badge">JSP와 유사</span>
+          </div>
+          <ul class="fixed-menu">
+            <li th:each="depth1 : ${menus}">
+              <div class="menu-row">
+                <strong th:text="${depth1.menuName}">1뎁스</strong>
+                <span class="badge">D1</span>
+              </div>
+              <ul th:if="${!#lists.isEmpty(depth1.subMenu)}">
+                <li th:each="depth2 : ${depth1.subMenu}">
+                  <div class="menu-row">
+                    <strong th:text="${depth2.menuName}">2뎁스</strong>
+                    <span class="badge">D2</span>
+                  </div>
+                  <ul th:if="${!#lists.isEmpty(depth2.subMenu)}">
+                    <li th:each="depth3 : ${depth2.subMenu}">
+                      <div class="menu-row">
+                        <strong th:text="${depth3.menuName}">3뎁스</strong>
+                        <span class="badge">D3</span>
+                      </div>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>재귀 출력</h2>
+            <span class="badge">depth 제한 없음</span>
+          </div>
+          <th:block th:replace="~{menus/fragments/menu-tree :: tree(${menus})}"></th:block>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>렌더 순서</h2>
+            <span class="badge">walk</span>
+          </div>
+          <pre class="code"><code th:each="line : ${trace}" th:text="${line + '\n'}">trace</code></pre>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

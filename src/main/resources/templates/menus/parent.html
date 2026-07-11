@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>parentId 방식</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css(v=2)}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Way 1</p>
+          <h1>parentId 방식</h1>
+        </div>
+        <a class="button" th:href="@{/menus}">홈</a>
+      </header>
+
+      <nav class="nav">
+        <a th:href="@{/menus/parent}">parentId</a>
+        <a th:href="@{/menus/prefix}">prefix</a>
+        <a th:href="@{/menus/tree}">tree</a>
+        <a th:href="@{/menus/admin}">admin</a>
+      </nav>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>DB flat rows</h2>
+            <span class="badge">parent_id</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>parent</th>
+                <th>name</th>
+                <th>depth</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="row : ${rows}">
+                <td th:text="${row.id}">1</td>
+                <td th:text="${row.parentId} ?: 'ROOT'">ROOT</td>
+                <td th:text="${row.menuName}">상품</td>
+                <td th:text="${row.depth}">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Java 변환 trace</h2>
+            <span class="badge">flat → tree</span>
+          </div>
+          <pre class="code"><code th:each="line : ${trace}" th:text="${line + '\n'}">trace</code></pre>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>실제 메뉴 출력</h2>
+            <span class="badge">subMenu</span>
+          </div>
+          <th:block th:replace="~{menus/fragments/menu-tree :: tree(${menus})}"></th:block>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

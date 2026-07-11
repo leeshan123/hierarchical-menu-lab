@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Depth Lab</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css(v=2)}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Spring Boot + Thymeleaf + H2 + JdbcTemplate</p>
+          <h1>메뉴 depth 학습 프로젝트</h1>
+        </div>
+      </header>
+
+      <nav class="nav">
+        <a th:href="@{/menus/parent}">parentId 방식</a>
+        <a th:href="@{/menus/prefix}">mId prefix 방식</a>
+        <a th:href="@{/menus/tree}">tree/subMenu 방식</a>
+        <a th:href="@{/menus/compare}">세 방식 비교</a>
+        <a th:href="@{/menus/admin}">메뉴 생성 연습</a>
+        <a th:href="@{/h2-console}" target="_blank" rel="noreferrer">H2 Console 새 탭</a>
+      </nav>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>1. parentId 방식</h2>
+          <p class="note">DB에 id, parent_id를 저장하고 Java에서 children/subMenu tree로 조립한다.</p>
+          <span class="badge" th:text="|샘플 ${#lists.size(parentRows)}개|">샘플</span>
+        </article>
+        <article class="panel">
+          <h2>2. mId prefix 방식</h2>
+          <p class="note">0101010000 같은 코드 앞자리로 depth, parent, active를 계산한다.</p>
+          <span class="badge" th:text="|샘플 ${#lists.size(prefixRows)}개|">샘플</span>
+        </article>
+        <article class="panel">
+          <h2>3. tree/subMenu 방식</h2>
+          <p class="note">화면에서 쓰기 좋게 Java 객체가 List&lt;MenuNode&gt; subMenu를 가진다.</p>
+          <span class="badge">화면 출력용 구조</span>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

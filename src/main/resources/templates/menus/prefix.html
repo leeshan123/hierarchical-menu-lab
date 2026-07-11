@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mId prefix 방식</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css(v=2)}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Way 2</p>
+          <h1>mId prefix 방식</h1>
+        </div>
+        <a class="button" th:href="@{/menus}">홈</a>
+      </header>
+
+      <nav class="nav">
+        <a th:href="@{/menus/parent}">parentId</a>
+        <a th:href="@{/menus/prefix(currentMId='0101010000')}">상의 active</a>
+        <a th:href="@{/menus/prefix(currentMId='0201000000')}">FAQ active</a>
+        <a th:href="@{/menus/tree}">tree</a>
+        <a th:href="@{/menus/admin}">admin</a>
+      </nav>
+
+      <section class="panel" style="margin-bottom: 14px;">
+        <h2>현재 메뉴</h2>
+        <p class="note">
+          currentMId = <strong th:text="${currentMId}">0101010000</strong>.
+          같은 앞자리 규칙을 가진 1, 2, 3뎁스가 active 처리된다.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>DB rows + 계산값</h2>
+            <span class="badge">m_id prefix</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>mId</th>
+                <th>parent</th>
+                <th>name</th>
+                <th>D</th>
+                <th>active</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="row : ${rows}">
+                <td th:text="${row.mId}">0100000000</td>
+                <td th:text="${row.parentMId} ?: 'ROOT'">ROOT</td>
+                <td th:text="${row.menuName}">상품</td>
+                <td th:text="${row.depth}">1</td>
+                <td th:text="${row.active} ? 'Y' : '-'">Y</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>prefix trace</h2>
+            <span class="badge">substring</span>
+          </div>
+          <pre class="code"><code th:each="line : ${trace}" th:text="${line + '\n'}">trace</code></pre>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>active 메뉴 출력</h2>
+            <span class="badge">01 / 0101 / 010101</span>
+          </div>
+          <th:block th:replace="~{menus/fragments/menu-tree :: tree(${menus})}"></th:block>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메뉴 생성 연습</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css(v=2)}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Admin Practice</p>
+          <h1>메뉴 생성, 수정, 삭제 연습</h1>
+        </div>
+        <a class="button" th:href="@{/menus}">홈</a>
+      </header>
+
+      <nav class="nav">
+        <a th:href="@{/menus/parent}">parentId</a>
+        <a th:href="@{/menus/prefix}">prefix</a>
+        <a th:href="@{/menus/tree}">tree</a>
+        <a th:href="@{/menus/compare}">compare</a>
+      </nav>
+
+      <p class="message" th:if="${message}" th:text="${message}">처리 결과</p>
+
+      <section class="grid two">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>parentId 방식 생성</h2>
+            <span class="badge">부모 선택</span>
+          </div>
+          <form class="form-row" th:action="@{/menus/admin/parent}" method="post">
+            <label>
+              부모 메뉴
+              <select name="parentId">
+                <option value="">ROOT</option>
+                <option th:each="row : ${parentRows}"
+                        th:value="${row.id}"
+                        th:text="${'· '.repeat(row.depth - 1) + row.menuName}">상품</option>
+              </select>
+            </label>
+            <label>
+              메뉴명
+              <input name="menuName" required placeholder="예: 이벤트">
+            </label>
+            <label>
+              URL
+              <input name="url" placeholder="/event">
+            </label>
+            <label>
+              정렬
+              <input name="sortOrder" type="number" value="1" min="1">
+            </label>
+            <button class="button primary" type="submit">생성</button>
+          </form>
+
+          <h3>현재 parentId 메뉴</h3>
+          <div class="forms">
+            <form class="form-row compact"
+                  th:each="row : ${parentRows}"
+                  th:action="@{/menus/admin/parent/{id}/update(id=${row.id})}"
+                  method="post">
+              <label>
+                id / parent
+                <input th:value="${row.id + ' / ' + (row.parentId == null ? 'ROOT' : row.parentId)}" readonly>
+              </label>
+              <label>
+                메뉴명
+                <input name="menuName" th:value="${row.menuName}" required>
+              </label>
+              <label>
+                URL
+                <input name="url" th:value="${row.url}">
+              </label>
+              <label>
+                정렬
+                <input name="sortOrder" type="number" th:value="${row.sortOrder}" min="1">
+              </label>
+              <button class="button" type="submit">수정</button>
+              <button class="button danger"
+                      type="submit"
+                      th:formaction="@{/menus/admin/parent/{id}/delete(id=${row.id})}">삭제</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>mId prefix 방식 생성</h2>
+            <span class="badge">코드 자동 생성</span>
+          </div>
+          <form class="form-row" th:action="@{/menus/admin/prefix}" method="post">
+            <label>
+              부모 메뉴
+              <select name="parentMId">
+                <option value="">ROOT</option>
+                <option th:each="row : ${prefixRows}"
+                        th:value="${row.mId}"
+                        th:disabled="${row.depth == 3}"
+                        th:text="${'· '.repeat(row.depth - 1) + row.menuName + ' (' + row.mId + ')'}">상품</option>
+              </select>
+            </label>
+            <label>
+              메뉴명
+              <input name="menuName" required placeholder="예: 이벤트">
+            </label>
+            <label>
+              URL
+              <input name="url" placeholder="/event">
+            </label>
+            <label>
+              정렬
+              <input name="sortOrder" type="number" value="1" min="1">
+            </label>
+            <button class="button primary" type="submit">생성</button>
+          </form>
+
+          <h3>현재 prefix 메뉴</h3>
+          <div class="forms">
+            <form class="form-row compact"
+                  th:each="row : ${prefixRows}"
+                  th:action="@{/menus/admin/prefix/{mId}/update(mId=${row.mId})}"
+                  method="post">
+              <label>
+                mId / parent
+                <input th:value="${row.mId + ' / ' + (row.parentMId == null ? 'ROOT' : row.parentMId)}" readonly>
+              </label>
+              <label>
+                메뉴명
+                <input name="menuName" th:value="${row.menuName}" required>
+              </label>
+              <label>
+                URL
+                <input name="url" th:value="${row.url}">
+              </label>
+              <label>
+                정렬
+                <input name="sortOrder" type="number" th:value="${row.sortOrder}" min="1">
+              </label>
+              <button class="button" type="submit">수정</button>
+              <button class="button danger"
+                      type="submit"
+                      th:formaction="@{/menus/admin/prefix/{mId}/delete(mId=${row.mId})}">삭제</button>
+            </form>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

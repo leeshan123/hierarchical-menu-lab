@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu Depth Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Menu Depth Lab</p>
+            <h1>메뉴 데이터가 화면으로 뿌려지는 과정</h1>
+          </div>
+          <div class="mode-tabs" aria-label="보기 방식">
+            <button class="tab-button is-active" data-mode="tree">Tree</button>
+            <button class="tab-button" data-mode="flat">Flat</button>
+          </div>
+        </header>
+
+        <section class="panels">
+          <aside class="panel editor-panel">
+            <div class="panel-title">
+              <h2>메뉴 생성</h2>
+              <button class="icon-button" id="resetMenu" type="button" title="초기화" aria-label="초기화">↺</button>
+            </div>
+
+            <form class="menu-form" id="menuForm">
+              <label>
+                메뉴 이름
+                <input id="menuLabel" name="label" type="text" maxlength="24" placeholder="예: 이벤트" required />
+              </label>
+
+              <label>
+                부모 메뉴
+                <select id="parentSelect" name="parentId"></select>
+              </label>
+
+              <button class="primary-button" type="submit">＋ 메뉴 추가</button>
+            </form>
+
+            <div class="list-header">
+              <span>Flat menu list</span>
+              <span id="itemCount">0 items</span>
+            </div>
+            <ol class="flat-list" id="flatList"></ol>
+          </aside>
+
+          <section class="panel preview-panel">
+            <div class="panel-title">
+              <h2>렌더 결과</h2>
+              <span class="badge" id="renderModeLabel">재귀 렌더링</span>
+            </div>
+            <nav class="menu-preview" id="menuPreview" aria-label="생성된 메뉴"></nav>
+          </section>
+
+          <aside class="panel data-panel">
+            <div class="panel-title">
+              <h2>데이터 흐름</h2>
+              <button class="icon-button" id="copyJson" type="button" title="JSON 복사" aria-label="JSON 복사">⧉</button>
+            </div>
+
+            <div class="data-tabs" aria-label="데이터 보기">
+              <button class="data-tab is-active" data-data-view="flat">Flat</button>
+              <button class="data-tab" data-data-view="tree">Tree</button>
+              <button class="data-tab" data-data-view="trace">Trace</button>
+            </div>
+
+            <pre class="code-box" id="dataOutput"></pre>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <template id="menuItemTemplate">
+      <li class="menu-node">
+        <button class="menu-row" type="button">
+          <span class="menu-chevron">›</span>
+          <span class="menu-name"></span>
+          <span class="menu-depth"></span>
+        </button>
+        <ul class="menu-children"></ul>
+      </li>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

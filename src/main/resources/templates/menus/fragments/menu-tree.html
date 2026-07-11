@@ -1,0 +1,10 @@
+<ul class="menu-tree" th:fragment="tree(nodes)">
+  <li class="menu-node" th:each="node : ${nodes}" th:classappend="${node.active} ? 'active'">
+    <div class="menu-row">
+      <strong th:text="${node.menuName}">메뉴명</strong>
+      <span class="badge" th:text="|D${node.depth}|">D1</span>
+    </div>
+    <th:block th:if="${!#lists.isEmpty(node.subMenu)}"
+              th:replace="~{menus/fragments/menu-tree :: tree(${node.subMenu})}"></th:block>
+  </li>
+</ul>
